@@ -1,0 +1,12 @@
+{
+  "name": "lifemanager-miniprogram",
+  "version": "0.0.1",
+  "private": true,
+  "description": "miniprogram 内 npm 包，用于 wechat 开发者工具构建 npm",
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/hashes": "^1.8.0",
+    "@vant/weapp": "^1.11.7",
+    "crypto-js": "^4.2.0"
+  }
+}

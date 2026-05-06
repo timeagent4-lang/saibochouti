@@ -1,0 +1,154 @@
+<view class="page">
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero__text">
+      <text class="hero__title title-display">{{greeting}}</text>
+      <text class="hero__sub">{{lunarLabel}} · {{subGreeting}}</text>
+    </view>
+    <view class="hero__seal seal seal--ink" bind:tap="onOpenSettings" hover-class="hero__seal--hover">手账</view>
+  </view>
+
+  <!-- 全局搜索栏（输入即过滤） -->
+  <view class="search">
+    <text class="search__icon">⌕</text>
+    <input
+      class="search__input"
+      placeholder="搜索 证件 / 账号 / 物品"
+      placeholder-class="search__ph"
+      value="{{query}}"
+      bind:input="onQueryInput"
+      confirm-type="search"
+    />
+    <view wx:if="{{query}}" class="search__clear" bind:tap="onQueryClear">×</view>
+  </view>
+
+  <!-- 搜索结果（query 非空时显示，其余主页内容隐藏） -->
+  <block wx:if="{{query}}">
+    <view class="hits">
+      <view
+        wx:for="{{hits}}"
+        wx:key="id"
+        class="hit"
+        data-id="{{item.id}}"
+        data-cat="{{item.category}}"
+        bind:tap="onOpenItem"
+        hover-class="hit--hover"
+      >
+        <view class="hit__seal seal seal--{{item.color}}">{{item.glyph}}</view>
+        <view class="hit__main">
+          <view class="hit__row">
+            <text class="hit__title title-display">{{item.title}}</text>
+            <text class="hit__cat">{{item.categoryLabel}}</text>
+          </view>
+          <text class="hit__hint">{{item.hint}}</text>
+        </view>
+      </view>
+      <view wx:if="{{hits.length === 0}}" class="hits__empty">
+        <text class="hits__empty-t">没找到「{{query}}」</text>
+        <text class="hits__empty-d">敏感字段已加密，不在搜索范围；试试关键词的简称</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+
+  <!-- 今日提醒朱砂卡 -->
+  <view class="reminder">
+    <view class="reminder__head">
+      <text class="reminder__label">今 日 提 醒</text>
+      <text class="reminder__count">{{reminders.length}} 件</text>
+    </view>
+    <text class="reminder__lead">{{reminderLead}}</text>
+    <view class="reminder__list">
+      <view
+        wx:for="{{reminders}}"
+        wx:key="id"
+        class="reminder__item"
+        bind:tap="onOpenList"
+      >
+        <view class="reminder__tag">{{item.icon}}</view>
+        <text class="reminder__title">{{item.title}}</text>
+        <text class="reminder__badge {{item.urgent ? 'reminder__badge--urgent' : ''}}">{{item.badge}}</text>
+      </view>
+      <view wx:if="{{reminders.length === 0}}" class="reminder__empty">
+        暂无待办，今日清闲
+      </view>
+    </view>
+    <view class="reminder__lantern">
+      <view class="reminder__lantern-thread"></view>
+      <view class="reminder__lantern-bell"></view>
+    </view>
+  </view>
+
+  <view class="divider"><text class="divider__mark">快 捷 入 口</text></view>
+
+  <!-- 快捷入口 4 印章 -->
+  <view class="grid">
+    <view
+      wx:for="{{shortcuts}}"
+      wx:key="key"
+      class="grid__cell"
+      data-key="{{item.key}}"
+      bind:tap="onShortcut"
+      hover-class="grid__cell--hover"
+    >
+      <view class="grid__seal seal seal--{{item.color}}">{{item.glyph}}</view>
+      <text class="grid__label">{{item.label}}</text>
+      <view wx:if="{{item.count}}" class="grid__badge">{{item.count}}</view>
+    </view>
+  </view>
+
+  <view class="divider"><text class="divider__mark">最 近 记 录</text></view>
+
+  <!-- 最近记录 -->
+  <view class="recent">
+    <view
+      wx:for="{{recent}}"
+      wx:key="id"
+      class="recent__item"
+      data-id="{{item.id}}"
+      data-cat="{{item.category}}"
+      bind:tap="onOpenItem"
+      hover-class="recent__item--hover"
+    >
+      <view class="recent__seal seal seal--{{item.color}}">{{item.glyph}}</view>
+      <view class="recent__body">
+        <view class="recent__row">
+          <text class="recent__title">添加了「<text class="recent__strong">{{item.title}}</text>」</text>
+          <text class="recent__time">{{item.time}}</text>
+        </view>
+        <view class="recent__hint">
+          <text class="recent__pin">⌖</text>
+          <text>{{item.hint}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{recent.length === 0}}" class="recent__empty">
+      还没有记录。试着说一句话开始保管。
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer__text">端 到 端 加 密 · 仅 你 能 看 到</text>
+  </view>
+  <view class="footer__spacer"></view>
+  </block>
+
+  <!-- 右下角悬浮录音按钮 -->
+  <view class="fab {{recording ? 'fab--on' : ''}}">
+    <view wx:if="{{recording}}" class="fab__ring"></view>
+    <view wx:if="{{recording}}" class="fab__hint">聆听中…松开结束</view>
+    <button
+      class="fab__btn"
+      bind:touchstart="onRecordStart"
+      bind:touchend="onRecordEnd"
+      bind:touchcancel="onRecordEnd"
+      hover-class="none"
+    >
+      <view class="fab__mic">
+        <view class="fab__mic-body"></view>
+        <view class="fab__mic-stand"></view>
+      </view>
+    </button>
+  </view>
+</view>

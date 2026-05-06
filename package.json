@@ -1,0 +1,10 @@
+{
+  "name": "lifemanager",
+  "version": "0.0.1",
+  "private": true,
+  "description": "智能生活助手小程序 - 工作区根",
+  "devDependencies": {
+    "miniprogram-api-typings": "^4.1.3",
+    "typescript": "^5.9.3"
+  }
+}

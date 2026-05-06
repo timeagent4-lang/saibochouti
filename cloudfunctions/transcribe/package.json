@@ -1,0 +1,10 @@
+{
+  "name": "transcribe",
+  "version": "1.0.0",
+  "description": "Aliyun ASR FlashRecognizer for LifeManager",
+  "main": "index.js",
+  "dependencies": {
+    "@alicloud/pop-core": "^1.7.13",
+    "wx-server-sdk": "~2.6.3"
+  }
+}

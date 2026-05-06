@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="head">
+    <view class="head__row">
+      <view class="head__seal seal seal--cinnabar">{{categoryGlyph}}</view>
+      <view class="head__text">
+        <text class="head__cat">{{category}}</text>
+        <text class="head__title title-display">{{title}}</text>
+      </view>
+    </view>
+    <view class="head__tags">
+      <text class="tag tag--secured">端 到 端 加 密</text>
+      <text class="tag">仅 你 可 见</text>
+    </view>
+  </view>
+
+  <view class="paper">
+    <view class="paper__corner paper__corner--tl"></view>
+    <view class="paper__corner paper__corner--tr"></view>
+    <view class="paper__corner paper__corner--bl"></view>
+    <view class="paper__corner paper__corner--br"></view>
+
+    <view class="fields">
+      <view wx:for="{{fields}}" wx:key="label" class="field">
+        <text class="field__label">{{item.label}}</text>
+        <view class="field__row">
+          <text class="field__value {{item.mono ? 'mono' : ''}} {{item.sensitive && !item.revealed ? 'field__value--mask' : ''}}">
+            {{item.sensitive && !item.revealed ? '••••  ••••  ••••  ••••' : item.value}}
+          </text>
+          <view class="field__actions">
+            <view
+              wx:if="{{item.sensitive}}"
+              class="field__action"
+              data-idx="{{index}}"
+              bind:tap="onToggleReveal"
+            >{{item.revealed ? '隐藏' : '查看'}}</view>
+            <view
+              wx:if="{{item.revealed}}"
+              class="field__action"
+              data-idx="{{index}}"
+              bind:tap="onCopy"
+            >复制</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-ghost" bind:tap="onDelete">删 除</button>
+    <button class="btn-primary" bind:tap="onEdit">编 辑</button>
+  </view>
+</view>

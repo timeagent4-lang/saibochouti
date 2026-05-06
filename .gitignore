@@ -1,0 +1,34 @@
+# Secrets - NEVER commit
+.env
+.env.*
+!.env.example
+credentials.local.json
+*.key
+*.pem
+*.p12
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+out/
+
+# WeChat MiniProgram
+miniprogram_npm/
+project.private.config.json
+cloudfunctions/*/node_modules/
+
+# Logs
+logs/
+*.log

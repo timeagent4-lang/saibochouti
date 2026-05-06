@@ -1,0 +1,96 @@
+.page { padding: var(--space-6) var(--space-5) var(--space-8); }
+
+.head {
+  margin-bottom: var(--space-6);
+}
+.head__row {
+  display: flex; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.head__seal {
+  width: 96rpx; height: 96rpx;
+  border-radius: 22rpx;
+  font-size: 40rpx;
+  letter-spacing: 0;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+.head__text { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.head__cat {
+  font-size: var(--text-xs);
+  letter-spacing: 0.4em;
+  color: var(--color-cinnabar);
+}
+.head__title { font-size: var(--text-display); line-height: 1.05; }
+.head__tags { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+/* —— 信笺 paper —— */
+.paper {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-6) var(--space-5);
+  box-shadow: var(--shadow-soft);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 79rpx,
+      rgba(42, 31, 23, 0.04) 79rpx,
+      rgba(42, 31, 23, 0.04) 80rpx
+    );
+}
+.paper__corner {
+  position: absolute;
+  width: 24rpx; height: 24rpx;
+  border: 2rpx solid var(--color-cinnabar);
+  opacity: 0.55;
+}
+.paper__corner--tl { top: 12rpx;    left: 12rpx;    border-right: none; border-bottom: none; }
+.paper__corner--tr { top: 12rpx;    right: 12rpx;   border-left: none;  border-bottom: none; }
+.paper__corner--bl { bottom: 12rpx; left: 12rpx;    border-right: none; border-top: none; }
+.paper__corner--br { bottom: 12rpx; right: 12rpx;   border-left: none;  border-top: none; }
+
+.fields { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.field {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1rpx dashed rgba(42, 31, 23, 0.16);
+}
+.field:last-child { border-bottom: none; padding-bottom: 0; }
+.field__label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-ink-mute);
+  letter-spacing: 0.3em;
+}
+.field__row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+}
+.field__value {
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+  flex: 1; min-width: 0;
+  word-break: break-all;
+}
+.field__value--mask {
+  letter-spacing: 0.05em;
+  color: var(--color-ink-soft);
+}
+.field__actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+.field__action {
+  font-size: var(--text-sm);
+  color: var(--color-cinnabar);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-cinnabar-soft);
+  letter-spacing: 0.1em;
+}
+
+.actions {
+  margin-top: var(--space-7);
+  display: flex; gap: var(--space-3); justify-content: center;
+}
+.actions .btn-primary { letter-spacing: 0.15em; }
+.actions .btn-ghost   { letter-spacing: 0.15em; }

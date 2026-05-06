@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="header">
+    <view class="header__main">
+      <text class="header__cat">L · M · 档 案</text>
+      <text class="header__title title-display">{{activeLabel}}</text>
+    </view>
+    <view class="header__count">
+      <text class="header__count-num title-display">{{items.length}}</text>
+      <text class="header__count-unit">条</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{active === item.key ? 'tab--active' : ''}}"
+      data-key="{{item.key}}"
+      bind:tap="onSwitchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="filter">
+    <text class="filter__icon">⌕</text>
+    <input
+      class="filter__input"
+      placeholder="按标题或线索筛选"
+      placeholder-class="filter__ph"
+      value="{{query}}"
+      bind:input="onQueryInput"
+      confirm-type="search"
+    />
+    <view wx:if="{{query}}" class="filter__clear" bind:tap="onQueryClear">×</view>
+  </view>
+
+  <view class="list">
+    <view
+      wx:for="{{shown}}"
+      wx:key="id"
+      class="item"
+      data-id="{{item.id}}"
+      bind:tap="onOpen"
+      hover-class="item--hover"
+    >
+      <view class="item__seal seal seal--{{item.color}}">{{item.glyph}}</view>
+      <view class="item__main">
+        <view class="item__row">
+          <text class="item__title title-display">{{item.title}}</text>
+          <view wx:if="{{item.dueLabel}}" class="tag {{item.dueUrgent ? 'tag--danger' : 'tag--warn'}}">
+            {{item.dueLabel}}
+          </view>
+        </view>
+        <text class="item__hint">{{item.hint}}</text>
+      </view>
+      <view class="item__meta">
+        <text class="tag tag--secured">已加密</text>
+        <text class="item__time">{{item.updatedAt}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{shown.length === 0 && !loading}}" class="empty">
+      <view class="empty__seal seal seal--brass">空</view>
+      <text class="empty__title">{{query ? '没找到相关记录' : '还没有记录'}}</text>
+      <text class="empty__hint">{{query ? '换个关键词试试' : '点右下角 + 号开始存档'}}</text>
+    </view>
+  </view>
+
+  <view class="add-fab" bind:tap="onAdd" hover-class="add-fab--hover">
+    <text class="add-fab__plus">+</text>
+  </view>
+</view>

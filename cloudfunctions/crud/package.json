@@ -1,0 +1,9 @@
+{
+  "name": "crud",
+  "version": "1.0.0",
+  "description": "通用 CRUD（按 openid 行级隔离）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

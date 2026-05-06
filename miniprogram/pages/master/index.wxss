@@ -1,0 +1,57 @@
+.page { padding: var(--space-7) var(--space-5) var(--space-8); min-height: 100vh; }
+
+.head { margin-bottom: var(--space-6); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.head__seal {
+  width: 96rpx; height: 96rpx;
+  border-radius: 22rpx;
+  font-size: 40rpx;
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+}
+.head__title { font-size: var(--text-display); line-height: 1.05; }
+.head__sub { color: var(--color-ink-soft); font-size: var(--text-sm); letter-spacing: 0.05em; }
+
+.paper {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-6) var(--space-5);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: var(--space-5);
+}
+.paper__corner {
+  position: absolute;
+  width: 24rpx; height: 24rpx;
+  border: 2rpx solid var(--color-cinnabar);
+  opacity: 0.55;
+}
+.paper__corner--tl { top: 12rpx;    left: 12rpx;    border-right: none; border-bottom: none; }
+.paper__corner--tr { top: 12rpx;    right: 12rpx;   border-left: none;  border-bottom: none; }
+.paper__corner--bl { bottom: 12rpx; left: 12rpx;    border-right: none; border-top: none; }
+.paper__corner--br { bottom: 12rpx; right: 12rpx;   border-left: none;  border-top: none; }
+
+.field { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1rpx dashed rgba(42, 31, 23, 0.16); }
+.field:last-of-type { border-bottom: none; }
+.field__label { font-family: var(--font-display); font-size: var(--text-xs); color: var(--color-ink-mute); letter-spacing: 0.3em; }
+.field__input {
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+  padding: var(--space-2) 0;
+  letter-spacing: 0.04em;
+}
+.error { color: var(--color-crimson); font-size: var(--text-sm); margin-top: var(--space-3); }
+
+.actions { display: flex; justify-content: center; margin-bottom: var(--space-5); }
+.actions .btn-primary { min-width: 360rpx; letter-spacing: 0.3em; }
+
+.forgot { display: flex; justify-content: center; margin-bottom: var(--space-5); }
+.forgot__link {
+  font-size: var(--text-xs);
+  color: var(--color-ink-mute);
+  letter-spacing: 0.05em;
+  border-bottom: 1rpx dashed var(--color-ink-mute);
+  padding-bottom: 4rpx;
+}
+
+.hint { display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+.hint__line { font-size: var(--text-xs); color: var(--color-ink-mute); letter-spacing: 0.1em; }

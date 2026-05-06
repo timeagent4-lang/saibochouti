@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/list/index",
+    "pages/detail/index",
+    "pages/edit/index",
+    "pages/master/index",
+    "pages/settings/index",
+    "pages/privacy/index"
+  ],
+  "window": {
+    "backgroundColor": "#fdf6ec",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#fdf6ec",
+    "navigationBarTitleText": "生活手账",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#a99685",
+    "selectedColor": "#d94f3a",
+    "backgroundColor": "#fdf6ec",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/list/index", "text": "档案" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

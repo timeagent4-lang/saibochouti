@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="head">
+    <view class="head__seal seal seal--cinnabar">钥</view>
+    <text class="head__title title-display">{{mode === 'set' ? '设 立 主 密 码' : '解 锁 保 险 柜'}}</text>
+    <text class="head__sub">{{mode === 'set' ? '此密码仅留你心中 · 不会上传服务器' : '输入主密码以解密今日待办'}}</text>
+  </view>
+
+  <view class="paper">
+    <view class="paper__corner paper__corner--tl"></view>
+    <view class="paper__corner paper__corner--tr"></view>
+    <view class="paper__corner paper__corner--bl"></view>
+    <view class="paper__corner paper__corner--br"></view>
+
+    <view class="field">
+      <text class="field__label">主 密 码</text>
+      <input
+        class="field__input mono"
+        password="{{true}}"
+        placeholder="至少 8 位"
+        value="{{pwd}}"
+        bind:input="onInputPwd"
+      />
+    </view>
+
+    <view wx:if="{{mode === 'set'}}" class="field">
+      <text class="field__label">再 次 输 入</text>
+      <input
+        class="field__input mono"
+        password="{{true}}"
+        placeholder="确认主密码"
+        value="{{pwd2}}"
+        bind:input="onInputPwd2"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" loading="{{loading}}" bind:tap="onSubmit">
+      {{mode === 'set' ? '设 立' : '解 锁'}}
+    </button>
+  </view>
+
+  <view wx:if="{{mode === 'unlock'}}" class="forgot">
+    <text class="forgot__link" bind:tap="onForgot">忘记主密码？重置（清空云端数据）</text>
+  </view>
+
+  <view class="hint">
+    <text class="hint__line">· 主密码丢失则数据无法解密</text>
+    <text class="hint__line">· 服务端只保存验证哈希 · 零知识</text>
+  </view>
+</view>

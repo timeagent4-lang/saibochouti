@@ -1,0 +1,86 @@
+@import "/styles/tokens.wxss";
+
+page {
+  background: var(--color-paper);
+  background-image: var(--paper-texture);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+button { background: initial; padding: 0; margin: 0; }
+button::after { border: none; }
+button:focus { outline: 0; }
+
+.title-display { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.02em; }
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+/* —— 印章：朱砂底白字方圆，宋体 —— */
+.seal {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-cinnabar);
+  width: 56rpx; height: 56rpx;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  letter-spacing: 0;
+  box-shadow: 0 2rpx 6rpx rgba(217, 79, 58, 0.22);
+}
+.seal--amber   { background: var(--color-amber);   box-shadow: 0 2rpx 6rpx rgba(245, 166, 35, 0.28); }
+.seal--emerald { background: var(--color-emerald); box-shadow: 0 2rpx 6rpx rgba(74, 138, 94, 0.22); }
+.seal--brass   { background: var(--color-brass);   box-shadow: 0 2rpx 6rpx rgba(200, 154, 107, 0.28); }
+.seal--ink     { background: var(--color-ink);     box-shadow: 0 2rpx 6rpx rgba(42, 31, 23, 0.22); }
+
+/* —— 手账风虚线分隔（中段嵌一枚剪刀符 / 字符标） —— */
+.divider {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin: var(--space-5) 0;
+  color: var(--color-ink-mute);
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 0;
+  border-top: 2rpx dashed rgba(42, 31, 23, 0.18);
+}
+.divider__mark {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.4em;
+  padding: 0 var(--space-2);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1rpx solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-cinnabar); color: #fff;
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  font-weight: 500;
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.btn-primary:active { transform: scale(0.97); opacity: 0.92; }
+
+.btn-ghost {
+  background: transparent; color: var(--color-ink);
+  border: 1rpx solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+}
+
+.tag {
+  display: inline-block; font-size: var(--text-xs);
+  padding: 2rpx var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-deep); color: var(--color-ink-soft);
+}
+.tag--secured { color: var(--color-emerald); background: rgba(74, 138, 94, 0.10); }
+.tag--danger  { color: var(--color-crimson); background: rgba(181, 58, 58, 0.10); }
+.tag--warn    { color: #8a5a00; background: var(--color-amber-soft); }

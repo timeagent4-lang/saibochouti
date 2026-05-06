@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="head">
+    <text class="head__cat">L · M · 隐 私 政 策</text>
+    <text class="head__title title-display">你的事，只你知道</text>
+    <text class="head__date">最近更新：{{updatedAt}}</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">一、我们是谁</text>
+    <text class="card__p">「生活手账」是一款个人备忘工具，帮助你保管证件信息、账号密码、物品位置等私密小事。本应用基于微信小程序云开发，由开发者个人维护。</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">二、我们收集什么</text>
+    <text class="card__p">· 微信 OpenID（用于区分账号、行级隔离数据；不获取你的微信昵称、头像、手机号）</text>
+    <text class="card__p">· 你主动录入的档案内容（标题、字段、到期日等）</text>
+    <text class="card__p">· 语音识别期间的临时录音文件（最长 60 秒，识别后立即删除）</text>
+    <text class="card__p">· 客户端运行错误日志（仅本地，不上报）</text>
+  </view>
+
+  <view class="card card--hl">
+    <text class="card__h">三、关键安全承诺</text>
+    <text class="card__p">1. <text class="strong">主密码绝不上传</text>。仅在你本机用 PBKDF2-SHA256（10 万轮）派生加密密钥，云端只存储校验哈希，无法反推。</text>
+    <text class="card__p">2. <text class="strong">敏感字段端到端加密</text>。证件号、银行卡号、密码等字段在你设备上用 AES-GCM-256 加密后才上传，服务器、开发者、云厂商均无法解密。</text>
+    <text class="card__p">3. <text class="strong">行级隔离</text>。所有读写操作均按 OpenID 隔离，他人即便绕过应用层也读不到你的数据。</text>
+    <text class="card__p">4. <text class="strong">语音零留存</text>。录音上传后用于一次识别，结果回传后立即删除原始音频。</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">四、第三方服务</text>
+    <text class="card__p">· <text class="strong">微信云开发（腾讯云）</text>：提供数据存储与云函数运行环境</text>
+    <text class="card__p">· <text class="strong">阿里云智能语音交互</text>：仅传输你按下录音键时的语音片段，识别后由我方主动删除</text>
+    <text class="card__p">· <text class="strong">DeepSeek</text>：仅传输识别后的文本用于结构化抽取，不传输任何已加密字段</text>
+    <text class="card__p">上述服务商的隐私政策另行约束。</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">五、数据删除</text>
+    <text class="card__p">· 单条删除：详情页 → 删除。</text>
+    <text class="card__p">· 全部删除：设置 → 重置主密码（会清空云端所有档案，因为没有原密码任何人都无法解密）。</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">六、未成年人</text>
+    <text class="card__p">本应用不面向 14 周岁以下未成年人。如你是未成年人，请在监护人指导下使用。</text>
+  </view>
+
+  <view class="card">
+    <text class="card__h">七、政策变更</text>
+    <text class="card__p">本政策若有调整，将在小程序内更新「最近更新」日期；重大调整会在首次启动时弹窗提示。</text>
+  </view>
+
+  <view class="footer">
+    <text class="footer__text">手 账 · 仅 为 你 一 人 所 写</text>
+  </view>
+</view>

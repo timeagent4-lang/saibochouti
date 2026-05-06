@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="head">
+    <view class="head__seal seal seal--{{categoryColor}}">{{categoryGlyph}}</view>
+    <view class="head__text">
+      <text class="head__cat">{{categoryLabel}}</text>
+      <text class="head__title title-display">{{id ? '编 辑' : '新 增'}}</text>
+    </view>
+  </view>
+
+  <view class="picker" wx:if="{{!id}}">
+    <text class="picker__label">归 类</text>
+    <view class="picker__row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="picker__pill {{category === item.key ? 'picker__pill--on' : ''}}"
+        data-key="{{item.key}}"
+        bind:tap="onPickCategory"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="paper">
+    <view class="paper__corner paper__corner--tl"></view>
+    <view class="paper__corner paper__corner--tr"></view>
+    <view class="paper__corner paper__corner--bl"></view>
+    <view class="paper__corner paper__corner--br"></view>
+
+    <view wx:for="{{fields}}" wx:key="key" class="field">
+      <view class="field__head">
+        <text class="field__label">{{item.label}}</text>
+        <text wx:if="{{item.sensitive}}" class="tag tag--secured">加密存储</text>
+      </view>
+      <input
+        wx:if="{{item.type !== 'textarea'}}"
+        class="field__input {{item.sensitive ? 'mono' : ''}}"
+        password="{{item.type === 'password'}}"
+        placeholder="{{item.placeholder || ''}}"
+        value="{{item.value}}"
+        data-key="{{item.key}}"
+        bind:input="onInputField"
+      />
+      <textarea
+        wx:else
+        class="field__textarea"
+        placeholder="{{item.placeholder || ''}}"
+        value="{{item.value}}"
+        data-key="{{item.key}}"
+        bind:input="onInputField"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field__label">到 期 日（选填）</text>
+      <picker mode="date" value="{{dueDate}}" bindchange="onPickDue">
+        <view class="field__input field__input--picker">
+          {{dueDate || '点 此 选 择 日 期'}}
+          <text wx:if="{{dueDate}}" class="field__clear" catch:tap="onClearDue">清除</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-ghost" bind:tap="onCancel">取 消</button>
+    <button class="btn-primary" loading="{{loading}}" bind:tap="onSubmit">{{id ? '保 存' : '存 入 档 案'}}</button>
+  </view>
+</view>

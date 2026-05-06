@@ -1,0 +1,9 @@
+{
+  "name": "extract",
+  "version": "1.0.0",
+  "description": "DeepSeek JSON-mode structured extraction for LifeManager",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

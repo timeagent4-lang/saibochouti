@@ -1,0 +1,71 @@
+/* design tokens - "Warm Journal" aesthetic
+ * 灵感：日式手账 + 暖橙朱砂 + 米奶纸；圆润亲和但保留宋体作为"严肃内核"
+ * 拒绝 AI 套皮：避开 Inter / 紫渐变 / 通用蓝
+ */
+
+page {
+  /* === Color === */
+  --color-paper: #fdf6ec;
+  --color-paper-deep: #f5ead4;
+  --color-surface: #ffffff;
+  --color-ink: #2a1f17;
+  --color-ink-soft: #6b5648;
+  --color-ink-mute: #a99685;
+  --color-hairline: rgba(42, 31, 23, 0.08);
+
+  --color-cinnabar: #d94f3a;
+  --color-cinnabar-soft: rgba(217, 79, 58, 0.10);
+  --color-amber: #f5a623;
+  --color-amber-soft: rgba(245, 166, 35, 0.14);
+  --color-emerald: #4a8a5e;
+  --color-crimson: #b53a3a;
+  --color-brass: #c89a6b;
+  --color-brass-soft: rgba(200, 154, 107, 0.14);
+
+  /* === Spacing (4pt grid) === */
+  --space-1: 4rpx;
+  --space-2: 8rpx;
+  --space-3: 16rpx;
+  --space-4: 24rpx;
+  --space-5: 32rpx;
+  --space-6: 48rpx;
+  --space-7: 64rpx;
+  --space-8: 96rpx;
+
+  /* === Type scale === */
+  --text-xs: 22rpx;
+  --text-sm: 26rpx;
+  --text-md: 30rpx;
+  --text-lg: 34rpx;
+  --text-xl: 44rpx;
+  --text-display: 56rpx;
+
+  /* === Radius (圆润手账风) === */
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-card: 28rpx;
+  --radius-modal: 36rpx;
+  --radius-pill: 999rpx;
+
+  /* === Font stacks === */
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Source Code Pro", "Consolas", monospace;
+
+  /* === Motion === */
+  --motion-fast: 150ms ease-out;
+  --motion-base: 200ms ease-out;
+  --motion-nav: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* === Elevation === */
+  --shadow-soft: 0 2rpx 8rpx rgba(42, 31, 23, 0.04), 0 1rpx 2rpx rgba(42, 31, 23, 0.06);
+  --shadow-lift: 0 10rpx 28rpx rgba(42, 31, 23, 0.10);
+  --shadow-warm: 0 12rpx 32rpx rgba(217, 79, 58, 0.18);
+  --shadow-stamp: inset 0 0 0 2rpx currentColor, 0 4rpx 12rpx rgba(42, 31, 23, 0.08);
+
+  /* === Paper texture (radial grain via layered gradients) === */
+  --paper-texture:
+    radial-gradient(circle at 18% 12%, rgba(217, 79, 58, 0.05) 0, transparent 38%),
+    radial-gradient(circle at 88% 6%, rgba(245, 166, 35, 0.06) 0, transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(200, 154, 107, 0.05) 0, transparent 50%);
+}
